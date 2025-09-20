@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Awesome Conference 2025</title>
+  <style>
+    * {
+      margin: 0; padding: 0; box-sizing: border-box;
+    }
+    body {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      color: #333;
+      background: linear-gradient(to bottom right, #f9f9f9, #ffffff);
+    }
+    section {
+      padding: 60px 0;
+      width: 100%;
+    }
+    .container {
+      max-width: 1200px;
+      margin: auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      background: linear-gradient(to right, #3f51b5, #5c6bc0);
+      color: #fff;
+      z-index: 1000;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 40px;
+    }
+    .logo {
+      height: 50px;
+      margin-left:-80px;
+    }
+    nav ul {
+      display: flex;
+      gap: 20px;
+      list-style: none;
+    }
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: bold;
+      padding: 8px 16px;
+      border-radius: 6px;
+      transition: background 0.3s;
+    }
+    nav a:hover {
+      background: rgba(255,255,255,0.2);
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(to bottom, rgba(92,107,192,0.8), rgba(63,81,181,0.8)), url('https://images.unsplash.com/photo-1511578314322-379afb476865?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80') center/cover no-repeat;
+      height: 80vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #fff;
+    }
+    .hero h1 {
+      font-size: 3.5em;
+      margin-bottom: 20px;
+      text-shadow: 2px 2px 6px rgba(0,0,0,0.5);
+    }
+    .cta {
+      background: #ff7043;
+      color: #fff;
+      text-decoration: none;
+      font-size: 1.2em;
+      padding: 14px 30px;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      transition: background 0.3s;
+    }
+    .cta:hover {
+      background: #f4511e;
+    }
+
+    /* Section styles with gradients */
+    #about { background: linear-gradient(to right, #e8eaf6, #d1c4e9); }
+    #schedule { background: linear-gradient(to right, #fce4ec, #f8bbd0); }
+    #speakers { background: linear-gradient(to right, #e1f5fe, #b3e5fc); }
+    #venue { background: linear-gradient(to right, #e8f5e9, #c8e6c9); }
+    #register { background: linear-gradient(to right, #fff3e0, #ffe0b2); }
+    #sponsors { background: linear-gradient(to right, #f3e5f5, #e1bee7); }
+    #faq { background: linear-gradient(to right, #e0f7fa, #b2ebf2); }
+
+    section h2 {
+      text-align: center;
+      margin-bottom: 30px;
+      font-size: 2em;
+    }
+
+    /* Schedule table */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    th, td {
+      padding: 12px;
+      border: 1px solid #ccc;
+      text-align: left;
+    }
+    th {
+      background: #d81b60;
+      color: white;
+    }
+
+    /* Speaker cards */
+    .speakers-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .speaker-card {
+      width: 220px;
+      margin: 15px;
+      background: #fff;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    .speaker-card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+    }
+    .speaker-card h3 {
+      margin: 10px 0 5px;
+    }
+    .speaker-card p {
+      font-size: 0.9em;
+      margin: 0 10px 15px;
+      color: #666;
+    }
+
+    /* Venue */
+    iframe {
+      width: 100%;
+      height: 300px;
+      border: none;
+      margin-bottom: 15px;
+    }
+
+    /* Form */
+    form {
+      max-width: 400px;
+      margin: auto;
+    }
+    input, button {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 15px;
+      font-size: 1em;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+    button {
+      background: #ef6c00;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #d84315;
+    }
+
+    /* Sponsors */
+    .sponsors-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+    }
+    .sponsor-logo {
+      width: 160px;
+      margin: 20px;
+      filter: grayscale(100%);
+      transition: filter 0.3s;
+    }
+    .sponsor-logo:hover {
+      filter: grayscale(0%);
+    }
+
+    /* FAQ */
+    .faq-item {
+      margin: 10px auto;
+      max-width: 700px;
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    .faq-item h4 {
+      background: #b2ebf2;
+      padding: 12px;
+      cursor: pointer;
+    }
+    .faq-item p {
+      background: #e0f7fa;
+      padding: 12px;
+    }
+
+    /* Footer */
+    footer {
+      background: linear-gradient(to right, #3f51b5, #5c6bc0);
+      color: #fff;
+      text-align: center;
+      padding: 30px 20px;
+    }
+    footer a {
+      color: #ffccbc;
+      text-decoration: none;
+      margin: 0 10px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header & Hero -->
+  <header>
+    <div class="header-inner container">
+      <img src="https://img.freepik.com/photos-premium/typographie-rouge-orange_1045163-28692.jpg?semt=ais_items_boosted&w=740" alt="Event Logo" class="logo">
+      <h1>Awesome Conference 2025</h1>
+      <nav>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#schedule">Agenda</a></li>
+          <li><a href="#speakers">Speakers</a></li>
+          <li><a href="#venue">Venue</a></li>
+          <li><a href="#register">Register</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section id="home" class="hero">
+    <div class="container">
+      <h1>Ignite Your Passion</h1>
+      <a href="#register" class="cta">Register Now</a>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="container">
+      <h2>About the Event</h2>
+      <p>Awesome Conference 2025 brings together innovators, thinkers, and change‑makers from around the world for three days of inspiration, networking, and cutting-edge discussions. Our theme this year is "Innovation & Humanity" - exploring how technology can serve human needs while maintaining ethical boundaries.</p>
+      <p>Join us as we examine the future of AI, sustainable design, digital transformation, and more through keynote presentations, hands-on workshops, and panel discussions with industry leaders.</p>
+    </div>
+  </section>
+
+  <section id="schedule">
+    <div class="container">
+      <h2>Schedule / Agenda</h2>
+      <table>
+        <thead><tr><th>Time</th><th>Session</th><th>Speaker</th></tr></thead>
+        <tbody>
+          <tr><td>09:00 AM</td><td>Opening Keynote: The Future of Innovation</td><td>Dr. Jane Smith</td></tr>
+          <tr><td>10:30 AM</td><td>Design Thinking Workshop</td><td>John Doe</td></tr>
+          <tr><td>12:00 PM</td><td>Lunch & Networking</td><td>-</td></tr>
+          <tr><td>01:30 PM</td><td>AI Ethics Panel Discussion</td><td>Dr. Smith, Sarah Johnson, Mark Lee</td></tr>
+          <tr><td>03:00 PM</td><td>Breakout Sessions</td><td>Various Speakers</td></tr>
+          <tr><td>05:00 PM</td><td>Closing Remarks</td><td>Conference Organizers</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="speakers">
+    <div class="container">
+      <h2>Speakers & Guests</h2>
+      <div class="speakers-container">
+        <div class="speaker-card">
+          <img src="https://randomuser.me/api/portraits/women/65.jpg" alt="Dr. Jane Smith">
+          <h3>Dr. Jane Smith</h3>
+          <p>CEO of TechFuture</p>
+          <p>Opening Keynote: The Future of Innovation</p>
+        </div>
+        <div class="speaker-card">
+          <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="John Doe">
+          <h3>John Doe</h3>
+          <p>Lead Designer at CreativeMinds</p>
+          <p>Workshop: Design Thinking</p>
+        </div>
+        <div class="speaker-card">
+          <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Sarah Johnson">
+          <h3>Sarah Johnson</h3>
+          <p>AI Ethics Researcher</p>
+          <p>Panel: Responsible AI Development</p>
+        </div>
+        <div class="speaker-card">
+          <img src="https://randomuser.me/api/portraits/men/75.jpg" alt="Mark Lee">
+          <h3>Mark Lee</h3>
+          <p>CTO of NextGen Tech</p>
+          <p>Panel: AI in Business</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="venue">
+    <div class="container">
+      <h2>Venue / Location</h2>
+      <iframe src="https://maps.google.com/maps?q=Grand+Conference+Center,+New+York&output=embed"></iframe>
+      <p>Grand Conference Center<br>123 Event Avenue, New York, NY 10001</p>
+      <p>Virtual attendance option available. Link will be sent after registration.</p>
+    </div>
+  </section>
+
+  <section id="register">
+    <div class="container">
+      <h2>Registration</h2>
+      <form>
+        <input type="text" placeholder="Your Name" required />
+        <input type="email" placeholder="Your Email" required />
+        <select style="width: 100%; padding: 12px; margin-bottom: 15px; font-size: 1em; border: 1px solid #ccc; border-radius: 6px;">
+          <option value="">Select Ticket Type</option>
+          <option value="standard">Standard Admission ($199)</option>
+          <option value="vip">VIP Pass ($499)</option>
+          <option value="student">Student Ticket ($99)</option>
+          <option value="virtual">Virtual Attendance ($49)</option>
+        </select>
+        <button type="submit">Register Now</button>
+      </form>
+    </div>
+  </section>
+
+  <section id="sponsors">
+    <div class="container">
+      <h2>Sponsors / Partners</h2>
+      <div class="sponsors-container">
+        <img src="https://image.shutterstock.com/image-photo/young-handsome-hicpanic-man-laughing-250nw-2492766271.jpg" class="sponsor-logo" />
+        <img src="https://tse2.mm.bing.net/th?id=OIF.08eeVtCTPz9CA8AnAiLofA&pid=Api&P=0&h=180" class="sponsor-logo" />
+        <img src="https://up.yimg.com/ib/th?id=OIP.fUb8TY6Qc8IfXH0jWTY7xAHaE8&pid=Api&rs=1&c=1&qlt=95&w=181&h=120" class="sponsor-logo" />
+        <img src="https://www.shutterstock.com/image-photo/cheerful-man-stands-arms-confidently-260nw-2446919397.jpg" class="sponsor-logo" />
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="container">
+      <h2>FAQ</h2>
+      <div class="faq-item">
+        <h4>What's the refund policy?</h4>
+        <p>We offer full refunds if canceled at least 30 days before the event. Between 15-30 days before, we offer a 50% refund. No refunds within 14 days of the event.</p>
+      </div>
+      <div class="faq-item">
+        <h4>Is lunch provided?</h4>
+        <p>Yes — all ticket types include lunch and snacks during breaks. VIP ticket holders also get access to the exclusive lounge with additional catering options.</p>
+      </div>
+      <div class="faq-item">
+        <h4>What COVID-19 precautions are you taking?</h4>
+        <p>We follow all local health guidelines. The venue has enhanced cleaning protocols and hand sanitizing stations throughout. Mask-wearing is optional but encouraged in crowded spaces.</p>
+      </div>
+      <div class="faq-item">
+        <h4>Is there parking available?</h4>
+        <p>The conference center has limited parking available for $25/day. We recommend using public transportation or ride-sharing services.</p>
+      </div>
+      <div class="faq-item">
+        <h4>Can I transfer my ticket to someone else?</h4>
+        <p>Yes, tickets are transferable until 48 hours before the event. Please email us at transfers@awesomeconf.com with the new attendee's information.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer id="contact">
+    <p>Contact us at: <a href="mailto:info@awesomeconf.com">info@awesomeconf.com</a> or call (555) 123-4567</p>
+    <p>
+      <a href="#">Facebook</a> |
+      <a href="#">Twitter</a> |
+      <a href="#">LinkedIn</a> |
+      <a href="#">Instagram</a>
+    </p>
+    <p>&copy; 2025 Awesome Conference | All rights reserved.</p>
+  </footer>
+</body>
+</html>
